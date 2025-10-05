@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>صفحة حمزة</title>
+  <style>
+    body {
+      background: linear-gradient(180deg,#071426 0%, #0b2540 100%);
+      color: #e6eef6;
+      font-family: "Cairo", system-ui, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(6px);
+      border-radius: 12px;
+      padding: 24px;
+      width: 90%;
+      max-width: 600px;
+      box-shadow: 0 4px 25px rgba(0,0,0,0.3);
+      text-align: center;
+    }
+    .message {
+      font-size: 22px;
+      margin-bottom: 20px;
+      padding: 10px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.03);
+      min-height: 60px;
+    }
+    .message[contenteditable="true"] {
+      outline: 2px dashed rgba(125,211,252,0.2);
+      cursor: text;
+    }
+    button {
+      background: transparent;
+      color: #7dd3fc;
+      border: 1px solid rgba(125,211,252,0.2);
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 0 5px;
+      font-weight: 600;
+    }
+    .hint {
+      color: #9fb4c6;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>صفحة شخصية بسيطة</h2>
+    <p>انقر على النص لتعديله.</p>
+    <div id="msg" class="message" contenteditable="true">
+Hello my name is Hamza and Im 18 years old and I Learn programming language
+    </div>
+    <button id="copyBtn">نسخ النص</button>
+    <button id="downloadBtn">تحميل .txt</button>
+    <div class="hint">يمكنك تعديل النص مباشرة، التغييرات تبقى محليًا فقط.</div>
+  </div>
+
+  <script>
+    const msg = document.getElementById('msg');
+    const copyBtn = document.getElementById('copyBtn');
+    const dlBtn = document.getElementById('downloadBtn');
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(msg.innerText.trim());
+        copyBtn.textContent = 'تم النسخ ✓';
+        setTimeout(()=> copyBtn.textContent = 'نسخ النص', 1200);
+      } catch {
+        copyBtn.textContent = 'فشل النسخ';
+        setTimeout(()=> copyBtn.textContent = 'نسخ النص', 1400);
+      }
+    });
+
+    dlBtn.addEventListener('click', () => {
+      const text = msg.innerText.trim();
+      const blob = new Blob([text], {type:'text/plain;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'message.txt';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>
